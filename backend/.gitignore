@@ -1,0 +1,14 @@
+.env
+node_modules/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded candidate resumes
+uploads/resumes/
+# Local testing files
+sample.pdf
+test-pdf.js
+testGemini.js
+testMatching.js
