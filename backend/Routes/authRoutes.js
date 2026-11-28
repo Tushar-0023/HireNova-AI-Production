@@ -50,29 +50,26 @@ router.post("/login", (req, res) => {
   }
 
   /* ================= FIXED RECRUITER LOGIN ================= */
-  if (
-  email === "tusharsingh2323@gmail.com" &&
-  password === "Recruiter@123"
-) {
-  const token = jwt.sign(
-    {
-      id: 1,
-      role: "recruiter",
-    },
-    "secretkey",
-    { expiresIn: "7d" }
-  );
+  if (email === "tusharsingh2323@gmail.com" && password === "tushar123") {
+    const token = jwt.sign(
+      {
+        id: 1,
+        role: "recruiter",
+      },
+      "secretkey",
+      { expiresIn: "7d" },
+    );
 
-  return res.json({
-    token,
-    user: {
-      id: 1,
-      name: "Recruiter",
-      email: "tusharsingh2323@gmail.com",
-      role: "recruiter",
-    },
-  });
-}
+    return res.json({
+      token,
+      user: {
+        id: 1,
+        name: "Recruiter",
+        email: "tusharsingh2323@gmail.com",
+        role: "recruiter",
+      },
+    });
+  }
 
   /* ================= NORMAL USER LOGIN ================= */
   const q = "SELECT * FROM users WHERE email = ?";
@@ -106,7 +103,7 @@ router.post("/login", (req, res) => {
         role: user.role,
       },
       "secretkey",
-      { expiresIn: "7d" }
+      { expiresIn: "7d" },
     );
 
     return res.json({
