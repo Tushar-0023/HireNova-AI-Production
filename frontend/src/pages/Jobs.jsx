@@ -12,20 +12,21 @@ function Jobs() {
   const navigate = useNavigate();
 
   const token = localStorage.getItem("token");
+  const API = import.meta.env.VITE_API_URL;
   const user = JSON.parse(localStorage.getItem("user"));
 
   useEffect(() => {
     const fetchJobsAndApplications = async () => {
       try {
         // Fetch all jobs
-        const jobsRes = await axios.get("http://localhost:8800/api/jobs");
+        const jobsRes = await axios.get(`${API}/api/jobs`);
 
         setJobs(jobsRes.data);
 
         // Fetch applications of logged-in user
         if (token) {
           const applicationsRes = await axios.get(
-            "http://localhost:8800/api/apply/user/applications",
+            `${API}/api/apply/user/applications`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,
@@ -64,15 +65,11 @@ function Jobs() {
       const formData = new FormData();
       formData.append("resume", resumeFile);
 
-      await axios.post(
-        `http://localhost:8800/api/apply/${selectedJob}`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      await axios.post(`${API}/api/apply/${selectedJob}`, formData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      );
+      });
 
       alert("Applied Successfully");
 
