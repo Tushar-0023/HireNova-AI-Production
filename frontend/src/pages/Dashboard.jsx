@@ -11,9 +11,10 @@ function Dashboard() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
+    const API = import.meta.env.VITE_API_URL;
 
     axios
-      .get("http://localhost:8800/api/apply/user/stats", {
+      .get(`${API}/api/apply/user/stats`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
