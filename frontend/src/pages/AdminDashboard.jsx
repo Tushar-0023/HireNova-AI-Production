@@ -17,6 +17,7 @@ function AdminDashboard() {
   const [selectedApplicant, setSelectedApplicant] = useState(null);
 
   const token = localStorage.getItem("token");
+  const API = import.meta.env.VITE_API_URL;
 
   /* =========================================================
      FETCH JOBS + APPLICANTS
@@ -24,7 +25,7 @@ function AdminDashboard() {
 
   const fetchJobs = async () => {
     try {
-      const res = await axios.get("http://localhost:8800/api/jobs/admin/jobs", {
+      const res = await axios.get(`${API}/api/jobs/admin/jobs`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -106,7 +107,7 @@ function AdminDashboard() {
 
     try {
       await axios.post(
-        "http://localhost:8800/api/jobs/add",
+        `${API}/api/jobs/add`,
         {
           title,
           company,
@@ -142,7 +143,7 @@ function AdminDashboard() {
   const handleViewResume = async (applicationId) => {
     try {
       const response = await axios.get(
-        `http://localhost:8800/api/jobs/admin/applications/${applicationId}/resume`,
+        `${API}/api/jobs/admin/applications/${applicationId}/resume`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -174,7 +175,7 @@ function AdminDashboard() {
     }
 
     try {
-      await axios.delete(`http://localhost:8800/api/jobs/delete/${jobId}`, {
+      await axios.delete(`${API}/api/jobs/delete/${jobId}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -205,7 +206,7 @@ function AdminDashboard() {
     }
 
     try {
-      await axios.delete(`http://localhost:8800/api/apply/delete/${id}`, {
+      await axios.delete(`${API}/api/apply/delete/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
